@@ -46,6 +46,13 @@ function copiar() {
 function nuevo() {
   restar();
   copiar();
+  const mensaje = document.getElementById("mensajeCopiado");
+  // Mostrar mensaje
+  mensaje.classList.add("mostrar");
+  // Ocultar mensaje después de 2 segundos
+  setTimeout(() => {
+    mensaje.classList.remove("mostrar");
+  }, 2000);
 }
 
 // -------- SCANNER --------
