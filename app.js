@@ -55,6 +55,29 @@ function nuevo() {
   }, 2000);
 }
 
+
+// -------- MOSTRAR / OCULTAR NÚMERO --------
+
+const mostrarNumero = document.getElementById("mostrarNumero");
+
+// Recuperar preferencia guardada
+mostrarNumero.checked =
+  localStorage.getItem("mostrarNumero") !== "false";
+
+// Aplicar visibilidad inicial
+numeroEl.style.display = mostrarNumero.checked ? "block" : "none";
+
+// Detectar cambios en el switch
+mostrarNumero.addEventListener("change", function () {
+
+  numeroEl.style.display = this.checked ? "block" : "none";
+
+  // Guardar preferencia
+  localStorage.setItem("mostrarNumero", this.checked);
+
+});
+
+
 // -------- SCANNER --------
 
 let html5QrCode;
