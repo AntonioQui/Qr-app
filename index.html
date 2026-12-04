@@ -66,6 +66,17 @@
       margin-top: 20px;
       display: none;
     }
+    .mensaje-copiado {
+  display: none;
+  color: #28a745;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.mensaje-copiado.mostrar {
+  display: block;
+}
   </style>
 </head>
 <body>
@@ -77,7 +88,10 @@
   <h3 id="numero"></h3>
 
   <div>
-    <button class="sumar" onclick="nuevo()">Generar Nuevo</button>
+  <button class="sumar" onclick="nuevo()">Generar Nuevo</button>
+  <div id="mensajeCopiado" class="mensaje-copiado">
+    ✓ Copiado correctamente
+  </div>
   </div>
 
   <div>
