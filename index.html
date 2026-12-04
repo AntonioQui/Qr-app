@@ -77,8 +77,83 @@
 .mensaje-copiado.mostrar {
   display: block;
 }
+    
+/* Grupo de botones */
+.grupo-botones {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Mensaje de copiado */
+.mensaje-copiado {
+  display: none;
+  color: #28a745;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.mensaje-copiado.mostrar {
+  display: block;
+}
+
+/* Opción mostrar número */
+.opcion-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-switch {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 25px;
+}
+
+.slider-switch:before {
+  position: absolute;
+  content: "";
+  height: 19px;
+  width: 19px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.switch input:checked + .slider-switch {
+  background-color: #5cb85c;
+}
+
+.switch input:checked + .slider-switch:before {
+  transform: translateX(23px);
+}
   </style>
 </head>
+
 <body>
 
   <h2>QR dinámico</h2>
@@ -87,42 +162,45 @@
 
   <h3 id="numero"></h3>
 
-  <div>
-  <button class="sumar" onclick="nuevo()">Generar Nuevo</button>
-  <div id="mensajeCopiado" class="mensaje-copiado">
-    ✓ Copiado correctamente
-  </div>
-  </div>
-
-  <div>
+  <!-- BOTONES PRINCIPALES -->
+  <div class="grupo-botones">
     <button class="restar" onclick="restar()">Restar</button>
+    <button class="sumar" onclick="sumar()">Sumar</button>
     <button class="copiar" onclick="copiar()">Copiar</button>
   </div>
 
-  <br>
-  
+  <!-- GENERAR NUEVO -->
   <div>
-    <button class="sumar" onclick="sumar()">Sumar</button>
-  </div>
-  
-  <br>
+    <button class="sumar" onclick="nuevo()">Generar Nuevo</button>
 
-  <!-- BOTÓN SCANNER -->
+    <div id="mensajeCopiado" class="mensaje-copiado">
+      ✓ Copiado correctamente
+    </div>
+  </div>
+
+  <!-- SWITCH MOSTRAR NÚMERO -->
+  <div class="opcion-numero">
+    <label class="switch">
+      <input type="checkbox" id="mostrarNumero">
+      <span class="slider-switch"></span>
+    </label>
+
+    <span>Mostrar número</span>
+  </div>
+
+  <!-- SCANNER -->
   <button class="scanner" onclick="iniciarScanner()">
     Escanear QR
   </button>
 
-  <!-- Contenedor cámara -->
   <div id="reader"></div>
 
-  <!-- Librería para generar QR -->
+  <!-- LIBRERÍAS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
 
-  <!-- Librería para escanear QR -->
-  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-
-  <!-- Tu JS -->
   <script src="app.js"></script>
 
 </body>
+  
 </html>
