@@ -49,10 +49,10 @@ function nuevo() {
   const mensaje = document.getElementById("mensajeCopiado");
   // Mostrar mensaje
   mensaje.classList.add("mostrar");
-  // Ocultar mensaje después de 2 segundos
+  // Ocultar mensaje después de medio segundo
   setTimeout(() => {
     mensaje.classList.remove("mostrar");
-  }, 2000);
+  }, 500);
 }
 
 
